@@ -1,0 +1,20 @@
+{
+    "name": "ptephp/bridge-yii",
+    "description": "Yii integration bridge for Piped Template Engine PHP (PTE-PHP)",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "PTE-PHP Contributors"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "ptephp/core": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "PtePhp\\BridgeYii\\": "src/"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile - |user.name|</title>
+    |htmx indicator=true|
+    |alpine cloak=true|
+</head>
+<body>
+    <h1>|user.name|</h1>
+    <p>Email: |user.email|</p>
+
+    |if user.active|
+        <span class="badge badge-success">Active</span>
+    |else|
+        <span class="badge badge-danger">Inactive</span>
+    |/if|
+
+    <h3>Roles:</h3>
+    <ul>
+    |each role in user.roles|
+        <li>|role|</li>
+    |else|
+        <li>No roles assigned.</li>
+    |/each|
+    </ul>
+
+    <button
+        |htmx-get "/users/profile/edit" target="#modal" swap="outerHTML"|
+        |alpine-click "modalOpen = true"|>
+        Edit Profile
+    </button>
+</body>
+</html>

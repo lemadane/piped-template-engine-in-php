@@ -1,0 +1,52 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
+    require __DIR__ . '/../vendor/autoload.php';
+} elseif (file_exists(__DIR__ . '/../../../autoload.php')) {
+    require __DIR__ . '/../../../autoload.php';
+} else {
+    fwrite(STDERR, "Error: Composer autoloader not found.\n");
+    exit(1);
+}
+
+use PtePhp\Engine\PteEngine;
+
+$args = array_slice($argv, 1);
+$command = $args[0] ?? 'help';
+
+$templatePath = getenv('PTE_TEMPLATE_PATH') ?: getcwd() . '/templates';
+$cachePath = getenv('PTE_CACHE_PATH') ?: getcwd() . '/cache/pte';
+
+$engine = new PteEngine([
+    'template_path' => $templatePath,
+    'cache_path' => $cachePath,
+    'development' => true,
+]);
+
+switch ($command) {
+    case 'compile':
+    case 'cache':
+        echo "Precompiling PTE templates in '{$templatePath}'...\n";
+        $count = $engine->precompileAll();
+        echo "Successfully precompiled {$count} template(s) into '{$cachePath}'.\n";
+        exit(0);
+
+    case 'clear':
+        echo "Clearing PTE template cache in '{$cachePath}'...\n";
+        $count = $engine->clearCache();
+        echo "Cleared {$count} compiled cache file(s).\n";
+        exit(0);
+
+    case 'help':
+    default:
+        echo "Piped Template Engine PHP (PTE-PHP) CLI Tool\n";
+        echo "Usage: pte [command] [options]\n\n";
+        echo "Commands:\n";
+        echo "  compile, cache   Precompile all .pte templates into cache\n";
+        echo "  clear            Clear all compiled template cache files\n";
+        echo "  help             Show this help message\n";
+        exit(0);
+}

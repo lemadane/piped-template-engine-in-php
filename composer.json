@@ -1,0 +1,44 @@
+{
+    "name": "ptephp/monorepo",
+    "description": "Piped Template Engine for PHP (PTE-PHP) - Production-ready, pure-PHP template engine with framework bridges",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "PTE-PHP Contributors"
+        }
+    ],
+    "require": {
+        "php": ">=8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "PtePhp\\Engine\\": "packages/core/src/",
+            "PtePhp\\BridgeLaravel\\": "packages/bridge-laravel/src/",
+            "PtePhp\\BridgeSymfony\\": "packages/bridge-symfony/src/",
+            "PtePhp\\BridgeCodeIgniter\\": "packages/bridge-codeigniter/src/",
+            "PtePhp\\BridgeYii\\": "packages/bridge-yii/src/"
+        },
+        "files": [
+            "packages/bridge-codeigniter/src/Helpers/pte_helper.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PtePhp\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/pte"
+    ],
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {}
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

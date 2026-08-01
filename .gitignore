@@ -1,0 +1,27 @@
+# Composer dependencies
+/vendor/
+
+# PHPUnit cache
+/.phpunit.cache/
+.phpunit.result.cache
+
+# Temporary & compiled cache files
+/examples/*/cache/
+/examples/vanilla/cache/
+/examples/laravel/cache/
+/examples/symfony/cache/
+/examples/codeigniter/cache/
+/examples/yii/cache/
+*.cache
+
+# IDE & OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Build artifacts & logs
+/*.log
+/tmp/
